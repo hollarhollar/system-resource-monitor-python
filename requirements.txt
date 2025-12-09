@@ -1,0 +1,4 @@
+psutil
+matplotlib
+slack-sdk
+python-dotenv
