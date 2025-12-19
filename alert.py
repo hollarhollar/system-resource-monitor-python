@@ -7,11 +7,12 @@ from slack_sdk.errors import SlackApiError
 load_dotenv()
 
 SLACK_BOT_TOKEN = os.getenv("SLACK_BOT_TOKEN")
+CHANNEL_ID = os.getenv("CHANNEL_ID")
 
 client = WebClient(token=SLACK_BOT_TOKEN)
 
 def send_image(
-    channel_id="C09N57DPB3Q",
+    channel_id=CHANNEL_ID,
     file="system_status.png",
     title="System Status Graph",
     initial_comment="Here is the latest system resource usage graph."
@@ -19,7 +20,7 @@ def send_image(
     # Add code to send image to Slack
     pass
 
-def send_log(channel_id="C09N57DPB3Q", entry=None):
+def send_log(channel_id=CHANNEL_ID, entry=None):
     try:
         response = client.chat_postMessage(channel=channel_id, text=entry)
         return response
@@ -30,7 +31,7 @@ def send_log(channel_id="C09N57DPB3Q", entry=None):
         print(f"Unexpected error sending log: {e}")
         return None
 
-def fetch_log(channel_id="C09N57DPB3Q"):
+def fetch_log(channel_id=CHANNEL_ID):
     try:
         response = client.conversations_history(channel=channel_id, limit=1)
         messages = response.get("messages", [])

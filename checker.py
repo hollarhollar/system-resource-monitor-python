@@ -7,6 +7,7 @@ from slack_sdk import WebClient
 load_dotenv()
 
 SLACK_BOT_TOKEN = os.getenv("SLACK_BOT_TOKEN")
+CHANNEL_ID = os.getenv("CHANNEL_ID")
 
 client = WebClient(token=SLACK_BOT_TOKEN)
 
@@ -84,7 +85,7 @@ def get_network_status(network_percent):
     else:
         return "NetworkNormal"
 
-def get_log(channel_id="C09R7GRTU12"):
+def get_log(channel_id=CHANNEL_ID):
     encode_log = alert.fetch_log(channel_id)
     decode_log = base64.b64decode(encode_log.encode("utf-8")).decode("utf-8")
     return decode_log
