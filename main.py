@@ -104,7 +104,7 @@ def generate_chart(metrics, values, statuses, output_file="system_status.png"):
     plt.tight_layout()
     plt.savefig(output_file, dpi=120)
     plt.close()
-    print(f"Chart saved → {output_file}")
+    print(f"Chart saved: {output_file}")
     return output_file
 
 
